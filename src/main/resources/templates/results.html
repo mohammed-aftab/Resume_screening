@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Screening Results</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="page wide">
+    <section class="hero card">
+        <p class="eyebrow">Screening Complete</p>
+        <h1>Candidate Ranking</h1>
+        <p class="subtitle">Ranked from highest score to lowest score with ATS-friendly screening results.</p>
+        <a class="back-link" th:href="@{/}">Screen another job</a>
+    </section>
+
+    <section class="summary-grid">
+        <div class="card summary-card">
+            <span>Resume Directory</span>
+            <strong th:text="${resumeDirectory}">Directory</strong>
+        </div>
+        <div class="card summary-card">
+            <span>Required Skills</span>
+            <strong th:text="${#lists.isEmpty(requiredSkills) ? 'None detected' : #strings.listJoin(requiredSkills, ', ')}">Skills</strong>
+        </div>
+        <div class="card summary-card">
+            <span>Required Education</span>
+            <strong th:text="${#lists.isEmpty(requiredEducation) ? 'None detected' : #strings.listJoin(requiredEducation, ', ')}">Education</strong>
+        </div>
+        <div class="card summary-card ats-summary">
+            <span>ATS Friendly Resumes</span>
+            <strong th:text="|${atsFriendlyCount} out of ${totalResumeCount}|">0 out of 0</strong>
+        </div>
+    </section>
+
+    <section class="results">
+        <article class="candidate-card card" th:each="candidate, status : ${candidates}">
+            <div class="candidate-header">
+                <div>
+                    <p class="rank" th:text="'Rank #' + ${status.index + 1}">Rank #1</p>
+                    <h2 th:text="${candidate.name}">Candidate Name</h2>
+                    <p class="file" th:text="${candidate.fileName}">resume.pdf</p>
+                </div>
+                <div class="score" th:text="|${candidate.totalScore}/100|">0/100</div>
+            </div>
+
+            <div class="score-grid">
+                <div><span>Skill</span><strong th:text="|${candidate.skillScore}/50|">0/50</strong></div>
+                <div><span>Experience</span><strong th:text="|${candidate.experienceScore}/30|">0/30</strong></div>
+                <div><span>Education</span><strong th:text="|${candidate.educationScore}/20|">0/20</strong></div>
+                <div>
+                    <span>ATS</span>
+                    <strong th:text="${candidate.atsFriendly ? 'Friendly' : 'Not Friendly'}">Friendly</strong>
+                    <small th:text="|${candidate.atsScore}/100|">0/100</small>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <div>
+                    <span>Extracted Skills</span>
+                    <p th:text="${#lists.isEmpty(candidate.skills) ? 'None' : #strings.listJoin(candidate.skills, ', ')}">Skills</p>
+                </div>
+                <div>
+                    <span>Experience</span>
+                    <p th:text="|${candidate.experienceYears} year(s)|">0 year(s)</p>
+                </div>
+                <div>
+                    <span>Education</span>
+                    <p th:text="${#lists.isEmpty(candidate.education) ? 'None' : #strings.listJoin(candidate.education, ', ')}">Education</p>
+                </div>
+            </div>
+
+            <div class="reason">
+                <span>Reason for ranking</span>
+                <p th:text="${candidate.reason}">Reason</p>
+            </div>
+
+            <div class="reason ats-reason">
+                <span>ATS screening reason</span>
+                <p th:text="${candidate.atsReason}">ATS Reason</p>
+            </div>
+        </article>
+    </section>
+</div>
+</body>
+</html>

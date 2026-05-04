@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Screening System</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="page">
+    <section class="hero card">
+        <p class="eyebrow">AI-Powered Resume Screening</p>
+        <h1>Rank candidates against your job description</h1>
+        <p class="subtitle">Enter a resume folder path, provide a job description, and get ranked candidates with scores, reasons, and ATS-friendly status.</p>
+    </section>
+
+    <section class="card">
+        <div class="alert" th:if="${error}" th:text="${error}"></div>
+
+        <form th:action="@{/screen}" method="post" enctype="multipart/form-data" class="form">
+            <label for="resumeDirectory">Resume Directory Path</label>
+            <input id="resumeDirectory" name="resumeDirectory" type="text" placeholder="C:\Users\shifa\Downloads\resumes" required>
+            <small>Folder should contain PDF, DOC, DOCX, or TXT resumes.</small>
+
+            <label for="jobDescription">Job Description Text</label>
+            <textarea id="jobDescription" name="jobDescription" rows="8" placeholder="Example: Looking for Java Spring Boot developer with SQL, REST API, Git, 3 years experience, B.Tech preferred."></textarea>
+
+            <div class="divider"><span>or</span></div>
+
+            <label for="jobDescriptionFile">Upload Job Description Text File</label>
+            <input id="jobDescriptionFile" name="jobDescriptionFile" type="file" accept=".txt">
+            <small>If a file is uploaded, it will be used instead of the text box.</small>
+
+            <div class="button-row">
+                <button type="submit">Screen Resumes</button>
+                <button type="submit" class="secondary-button">ATS Screening</button>
+            </div>
+        </form>
+    </section>
+</div>
+</body>
+</html>
